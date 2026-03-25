@@ -33,9 +33,10 @@ public class CommandeClientController {
     }
 
     @GetMapping()
-    public List<CommandeClient> getAllCommandes() {
-        return commandeClientDao.findAll();
-    }
+public List<CreerCommandeClientRequest> getAllCommandes() {
+    // Le contrôleur demande la liste complète et enrichie au service
+    return commandeClientService.getAllCommandesCompletes();
+}
 
     @GetMapping("/{id}")
     public List<LigneCommandeClient> getDetailsCommande(@PathVariable Long id) {
