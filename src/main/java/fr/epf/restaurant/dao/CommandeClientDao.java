@@ -22,7 +22,6 @@ public class CommandeClientDao {
     }
 
     public List<CommandeClient> findAll() {
-    // 1. On récupère toutes les commandes
     String sql = "SELECT * FROM COMMANDE_CLIENT";
     List<CommandeClient> commandes = jdbcTemplate.query(sql, (rs, rowNum) -> {
         CommandeClient c = new CommandeClient();
@@ -33,7 +32,6 @@ public class CommandeClientDao {
         return c;
     });
 
-    // 2. POUR CHAQUE commande, on va chercher ses lignes dans l'autre table
     String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
     for (CommandeClient commande : commandes) {
         List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
@@ -41,22 +39,28 @@ public class CommandeClientDao {
             ligne.setPlatId(rs.getLong("plat_id"));
             ligne.setQuantite(rs.getInt("quantite"));
             return ligne;
-        }, commande.getId()); // On passe l'ID de la commande au "?"
-        // On attache les lignes à la commande
+        }, commande.getId());
         commande.setLignesCommandeClient(lignes);
     }
-
-    // 3. On retourne la liste complète
     return commandes;
 }
 
     public CommandeClient findById(Long id) {
-        String sql = "SELECT * FROM COMMANDE_CLIENT WHERE CLIENT_ID = ?";
-        return jdbcTemplate.queryForObject(
+        String sql = "SELECT * FROM COMMANDE_CLIENT WHERE ID = ?";
+        CommandeClient commandeClient =  jdbcTemplate.queryForObject(
             sql,
             new BeanPropertyRowMapper<>(CommandeClient.class),
             id
         );
+        String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
+        List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
+            LigneCommandeClient ligne = new LigneCommandeClient();
+            ligne.setPlatId(rs.getLong("plat_id"));
+            ligne.setQuantite(rs.getInt("quantite"));
+            return ligne;
+        }, commandeClient.getId());
+        commandeClient.setLignesCommandeClient(lignes);
+        return commandeClient;
     }
 
     @Transactional
@@ -77,5 +81,12 @@ public class CommandeClientDao {
             jdbcTemplate.update(sqlLigne, commandeId, ligne.getPlatId(), ligne.getQuantite());
         }
         return commandeClient;
+    }
+
+    public void delete(Long id) {
+        String sqlLignes = "DELETE FROM LIGNE_COMMANDE_CLIENT WHERE COMMANDE_CLIENT_ID = ?";
+        jdbcTemplate.update(sqlLignes,id);
+        String sql = "DELETE FROM COMMANDE_CLIENT WHERE ID = ?";
+        jdbcTemplate.update(sql,id);
     }
 }

@@ -3,10 +3,10 @@ package fr.epf.restaurant.controller;
 import fr.epf.restaurant.dao.CommandeClientDao;
 import fr.epf.restaurant.dto.CreerCommandeClientRequest;
 import fr.epf.restaurant.model.CommandeClient;
-import fr.epf.restaurant.model.LigneCommandeClient;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,13 +39,19 @@ public List<CreerCommandeClientRequest> getAllCommandes() {
 }
 
     @GetMapping("/{id}")
-    public List<LigneCommandeClient> getDetailsCommande(@PathVariable Long id) {
-        return commandeClientDao.findById(id).getLignesCommandeClient();
+    public CreerCommandeClientRequest getDetailsCommande(@PathVariable Long id) {
+        return commandeClientService.getCommandeClientById(id);
     }
 
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     public CreerCommandeClientRequest addCommandeClient(@RequestBody CommandeClient commandeClient) {
         return commandeClientService.creerCommandeComplete(commandeClient);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        commandeClientDao.delete(id);
     }
 }
