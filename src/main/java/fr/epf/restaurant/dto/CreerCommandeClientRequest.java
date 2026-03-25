@@ -1,25 +1,60 @@
 package fr.epf.restaurant.dto;
 
+import java.time.LocalDate;
 import java.util.List;
 
-public class CreerCommandeClientRequest {
-    private Long clientId;
-    private List<LigneCommandeRequest> lignes;
+import fr.epf.restaurant.model.Client;
+import fr.epf.restaurant.model.Plat;
 
-    public CreerCommandeClientRequest(Long clientId, List<LigneCommandeRequest> lignes) {
-        this.clientId = clientId;
-        this.lignes = lignes;
-    }
+public class CreerCommandeClientRequest {
+    private Long id;
+    private Client client;
+    private LocalDate dateCommande;
+    private String statut;
+    private List<LigneCommandeRequest> lignes;
 
     public CreerCommandeClientRequest() {
     }
 
-    public Long getClientId() {
-        return clientId;
+    public CreerCommandeClientRequest(Long id, Client client, LocalDate dateCommande, String statut,
+            List<LigneCommandeRequest> lignes) {
+        this.id = id;
+        this.client = client;
+        this.dateCommande = dateCommande;
+        this.statut = statut;
+        this.lignes = lignes;
     }
 
-    public void setClientId(Long clientId) {
-        this.clientId = clientId;
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Client getClient() {
+        return client;
+    }
+
+    public void setClient(Client client) {
+        this.client = client;
+    }
+
+    public LocalDate getDateCommande() {
+        return dateCommande;
+    }
+
+    public void setDateCommande(LocalDate dateCommande) {
+        this.dateCommande = dateCommande;
+    }
+
+    public String getStatut() {
+        return statut;
+    }
+
+    public void setStatut(String statut) {
+        this.statut = statut;
     }
 
     public List<LigneCommandeRequest> getLignes() {
@@ -31,19 +66,19 @@ public class CreerCommandeClientRequest {
     }
 
     public static class LigneCommandeRequest {
-        private Long platId;
+        private Plat plat;
         private Integer quantite;
         public LigneCommandeRequest() {
         }
-        public LigneCommandeRequest(Long platId, Integer quantite) {
-            this.platId = platId;
+        public LigneCommandeRequest(Plat plat, Integer quantite) {
+            this.plat = plat;
             this.quantite = quantite;
         }
-        public Long getPlatId() {
-            return platId;
+        public Plat getPlat() {
+            return plat;
         }
-        public void setPlatId(Long platId) {
-            this.platId = platId;
+        public void setPlat(Plat plat) {
+            this.plat = plat;
         }
         public Integer getQuantite() {
             return quantite;
