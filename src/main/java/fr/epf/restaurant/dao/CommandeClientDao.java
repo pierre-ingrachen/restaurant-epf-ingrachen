@@ -22,9 +22,33 @@ public class CommandeClientDao {
     }
 
     public List<CommandeClient> findAll() {
-        String sql = "SELECT * FROM COMMANDE_CLIENT";
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>( CommandeClient.class));
+    // 1. On récupère toutes les commandes
+    String sql = "SELECT * FROM COMMANDE_CLIENT";
+    List<CommandeClient> commandes = jdbcTemplate.query(sql, (rs, rowNum) -> {
+        CommandeClient c = new CommandeClient();
+        c.setId(rs.getLong("id"));
+        c.setClientId(rs.getLong("client_id"));
+        c.setDateCommande(rs.getDate("date_commande").toLocalDate());
+        c.setStatut(rs.getString("statut"));
+        return c;
+    });
+
+    // 2. POUR CHAQUE commande, on va chercher ses lignes dans l'autre table
+    String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
+    for (CommandeClient commande : commandes) {
+        List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
+            LigneCommandeClient ligne = new LigneCommandeClient();
+            ligne.setPlatId(rs.getLong("plat_id"));
+            ligne.setQuantite(rs.getInt("quantite"));
+            return ligne;
+        }, commande.getId()); // On passe l'ID de la commande au "?"
+        // On attache les lignes à la commande
+        commande.setLignesCommandeClient(lignes);
     }
+
+    // 3. On retourne la liste complète
+    return commandes;
+}
 
     public CommandeClient findById(Long id) {
         String sql = "SELECT * FROM COMMANDE_CLIENT WHERE CLIENT_ID = ?";
