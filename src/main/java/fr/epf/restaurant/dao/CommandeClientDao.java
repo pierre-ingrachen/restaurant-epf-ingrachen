@@ -22,36 +22,35 @@ public class CommandeClientDao {
     }
 
     public List<CommandeClient> findAll() {
-    String sql = "SELECT * FROM COMMANDE_CLIENT";
-    List<CommandeClient> commandes = jdbcTemplate.query(sql, (rs, rowNum) -> {
-        CommandeClient c = new CommandeClient();
-        c.setId(rs.getLong("id"));
-        c.setClientId(rs.getLong("client_id"));
-        c.setDateCommande(rs.getDate("date_commande").toLocalDate());
-        c.setStatut(rs.getString("statut"));
-        return c;
-    });
+        String sql = "SELECT * FROM COMMANDE_CLIENT";
+        List<CommandeClient> commandes = jdbcTemplate.query(sql, (rs, rowNum) -> {
+            CommandeClient c = new CommandeClient();
+            c.setId(rs.getLong("id"));
+            c.setClientId(rs.getLong("client_id"));
+            c.setDateCommande(rs.getDate("date_commande").toLocalDate());
+            c.setStatut(rs.getString("statut"));
+            return c;
+        });
 
-    String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
-    for (CommandeClient commande : commandes) {
-        List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
-            LigneCommandeClient ligne = new LigneCommandeClient();
-            ligne.setPlatId(rs.getLong("plat_id"));
-            ligne.setQuantite(rs.getInt("quantite"));
-            return ligne;
-        }, commande.getId());
-        commande.setLignesCommandeClient(lignes);
+        String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
+        for (CommandeClient commande : commandes) {
+            List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
+                LigneCommandeClient ligne = new LigneCommandeClient();
+                ligne.setPlatId(rs.getLong("plat_id"));
+                ligne.setQuantite(rs.getInt("quantite"));
+                return ligne;
+            }, commande.getId());
+            commande.setLignesCommandeClient(lignes);
+        }
+        return commandes;
     }
-    return commandes;
-}
 
     public CommandeClient findById(Long id) {
         String sql = "SELECT * FROM COMMANDE_CLIENT WHERE ID = ?";
-        CommandeClient commandeClient =  jdbcTemplate.queryForObject(
-            sql,
-            new BeanPropertyRowMapper<>(CommandeClient.class),
-            id
-        );
+        CommandeClient commandeClient = jdbcTemplate.queryForObject(
+                sql,
+                new BeanPropertyRowMapper<>(CommandeClient.class),
+                id);
         String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_CLIENT WHERE commande_client_id = ?";
         List<LigneCommandeClient> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
             LigneCommandeClient ligne = new LigneCommandeClient();
@@ -85,8 +84,8 @@ public class CommandeClientDao {
 
     public void delete(Long id) {
         String sqlLignes = "DELETE FROM LIGNE_COMMANDE_CLIENT WHERE COMMANDE_CLIENT_ID = ?";
-        jdbcTemplate.update(sqlLignes,id);
+        jdbcTemplate.update(sqlLignes, id);
         String sql = "DELETE FROM COMMANDE_CLIENT WHERE ID = ?";
-        jdbcTemplate.update(sql,id);
+        jdbcTemplate.update(sql, id);
     }
 }

@@ -2,7 +2,9 @@ package fr.epf.restaurant.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,13 +32,24 @@ public class CommandeFournisseurController {
     }
 
     @GetMapping()
-    public List<CommandeFournisseur> getAllCommandes() {
-        return commandeFournisseurDao.findAll();
+    public List<CommandeFournisseurRequest> getAllCommandes() {
+        return commandeFournisseurService.getAllCommandes();
+    }
+
+    @GetMapping("/{id}")
+    public CommandeFournisseurRequest getCommandeFournisseurById(@PathVariable Long id) {
+        return commandeFournisseurService.getCommandeFournisseurById(id);
     }
 
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     public CommandeFournisseurRequest addCommandeFournisseur(@RequestBody CommandeFournisseur commandeFournisseur) {
         return commandeFournisseurService.creerCommandeFournisseur(commandeFournisseur);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        commandeFournisseurDao.delete(id);
     }
 }

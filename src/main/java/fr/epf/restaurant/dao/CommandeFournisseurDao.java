@@ -23,7 +23,43 @@ public class CommandeFournisseurDao {
 
     public List<CommandeFournisseur> findAll() {
         String sql = "SELECT * FROM COMMANDE_FOURNISSEUR";
-        return jdbcTemplate.query((sql), new BeanPropertyRowMapper<>(CommandeFournisseur.class));
+            List<CommandeFournisseur> commandes = jdbcTemplate.query(sql, (rs, rowNum) -> {
+            CommandeFournisseur c = new CommandeFournisseur();
+            c.setId(rs.getLong("id"));
+            c.setFournisseurId(rs.getLong("fournisseur_id"));
+            c.setDateCommande(rs.getDate("date_commande").toLocalDate());
+            c.setStatut(rs.getString("statut"));
+            return c;
+        });
+
+        String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_FOURNISSEUR WHERE commande_fournisseur_id = ?";
+        for (CommandeFournisseur commande : commandes) {
+            List<LigneCommandeFournisseur> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
+                LigneCommandeFournisseur ligne = new LigneCommandeFournisseur();
+                ligne.setIngredientId(rs.getLong("ingredient_id"));
+                ligne.setQuantiteCommandee(rs.getDouble("quantite_commandee"));
+                ligne.setPrixUnitaire(rs.getBigDecimal("prix_unitaire"));
+                return ligne;
+            }, commande.getId());
+            commande.setLigneCommandeFournisseurs(lignes);
+        }
+        return commandes;
+    }
+
+    public CommandeFournisseur findById(Long id) {
+        String sql = "SELECT * FROM COMMANDE_FOURNISSEUR WHERE ID = ?";
+        CommandeFournisseur commandeFournisseur = jdbcTemplate.queryForObject(
+            sql,new BeanPropertyRowMapper<>(CommandeFournisseur.class),id);
+        String sqlLignes = "SELECT * FROM LIGNE_COMMANDE_FOURNISSEUR WHERE commande_fournisseur_id = ?";
+        List<LigneCommandeFournisseur> lignes = jdbcTemplate.query(sqlLignes, (rs, rowNum) -> {
+            LigneCommandeFournisseur ligne = new LigneCommandeFournisseur();
+            ligne.setIngredientId(rs.getLong("ingredient_id"));
+            ligne.setQuantiteCommandee(rs.getDouble("quantite_commandee"));
+            ligne.setPrixUnitaire(rs.getBigDecimal("prix_unitaire"));
+            return ligne;
+        }, commandeFournisseur.getId());
+        commandeFournisseur.setLigneCommandeFournisseurs(lignes);
+        return commandeFournisseur;
     }
 
     @Transactional
@@ -46,5 +82,12 @@ public class CommandeFournisseurDao {
              ligne.getQuantiteCommandee(), ligne.getPrixUnitaire());
         }
         return commandeFournisseur;
+    }
+
+    public void delete(Long id) {
+        String sqlLignes = "DELETE FROM LIGNE_COMMANDE_FOURNISSEUR WHERE COMMANDE_FOURNISSEUR_ID = ?";
+        jdbcTemplate.update(sqlLignes, id);
+        String sql = "DELETE FROM COMMANDE_FOURNISSEUR WHERE ID = ?";
+        jdbcTemplate.update(sql, id);
     }
 }

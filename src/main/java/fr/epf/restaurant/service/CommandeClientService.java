@@ -29,32 +29,21 @@ public class CommandeClientService {
     }
 
     public CommandeClientRequest creerCommandeComplete(CommandeClient commandeClient) {
-        CommandeClient entity = new CommandeClient();
-        entity.setClientId(commandeClient.getClientId());
-        entity.setDateCommande(LocalDate.now());
-        entity.setStatut("EN_ATTENTE");
+        commandeClient.setDateCommande(LocalDate.now());
+        commandeClient.setStatut("EN_ATTENTE");
 
-        List<LigneCommandeClient> lignesEntity = new ArrayList<>();
-        for (LigneCommandeClient ligneReq : commandeClient.getLignesCommandeClient()) {
-            LigneCommandeClient ligne = new LigneCommandeClient();
-            ligne.setPlatId(ligneReq.getPlatId());
-            ligne.setQuantite(ligneReq.getQuantite());
-            lignesEntity.add(ligne);
-        }
-        entity.setLignesCommandeClient(lignesEntity);
-
-        CommandeClient savedEntity = commandeClientDao.create(entity);
+        CommandeClient commandeCree = commandeClientDao.create(commandeClient);
 
         CommandeClientRequest response = new CommandeClientRequest();
-        response.setId(savedEntity.getId());
-        response.setDateCommande(savedEntity.getDateCommande());
-        response.setStatut(savedEntity.getStatut());
+        response.setId(commandeCree.getId());
+        response.setDateCommande(commandeCree.getDateCommande());
+        response.setStatut(commandeCree.getStatut());
 
-        Client client = clientDao.findById(savedEntity.getClientId());
+        Client client = clientDao.findById(commandeCree.getClientId());
         response.setClient(client);
 
         List<CommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
-        for (LigneCommandeClient ligneSaved : savedEntity.getLignesCommandeClient()) {
+        for (LigneCommandeClient ligneSaved : commandeCree.getLignesCommandeClient()) {
             CommandeClientRequest.LigneCommandeRequest ligneResp =
              new CommandeClientRequest.LigneCommandeRequest();
             Plat plat = platDao.findById(ligneSaved.getPlatId());
@@ -67,22 +56,22 @@ public class CommandeClientService {
     }
 
     public List<CommandeClientRequest> getAllCommandesCompletes() {
-        List<CommandeClient> commandesBrutes = commandeClientDao.findAll();
+        List<CommandeClient> commandes = commandeClientDao.findAll();
 
         List<CommandeClientRequest> reponses = new ArrayList<>();
 
-        for (CommandeClient entity : commandesBrutes) {
+        for (CommandeClient commande : commandes) {
             CommandeClientRequest response = new CommandeClientRequest();
-            response.setId(entity.getId());
-            response.setDateCommande(entity.getDateCommande());
-            response.setStatut(entity.getStatut());
+            response.setId(commande.getId());
+            response.setDateCommande(commande.getDateCommande());
+            response.setStatut(commande.getStatut());
 
-            Client client = clientDao.findById(entity.getClientId());
+            Client client = clientDao.findById(commande.getClientId());
             response.setClient(client);
 
             List<CommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
-            if (entity.getLignesCommandeClient() != null) {
-                for (LigneCommandeClient ligneSaved : entity.getLignesCommandeClient()) {
+            if (commande.getLignesCommandeClient() != null) {
+                for (LigneCommandeClient ligneSaved : commande.getLignesCommandeClient()) {
                     CommandeClientRequest.LigneCommandeRequest ligneResp =
                      new CommandeClientRequest.LigneCommandeRequest();
                     Plat plat = platDao.findById(ligneSaved.getPlatId());
@@ -90,8 +79,8 @@ public class CommandeClientService {
                     ligneResp.setQuantite(ligneSaved.getQuantite());
                     lignesResponse.add(ligneResp);
                 }
+                response.setLignes(lignesResponse);
             }
-            response.setLignes(lignesResponse);
             reponses.add(response);
         }
         return reponses;
