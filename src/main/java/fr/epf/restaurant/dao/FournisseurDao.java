@@ -23,6 +23,13 @@ public class FournisseurDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Fournisseur.class));
     }
 
+    public Fournisseur findById(Long id) {
+        String sql = "SELECT id,nom,contact,email FROM FOURNISSEUR WHERE ID = ?";
+        Fournisseur fournisseur = jdbcTemplate.queryForObject(
+            sql, new BeanPropertyRowMapper<>(Fournisseur.class), id);
+        return fournisseur;
+    }
+
     public List<PrixIngredient> findCatalogueById(Long fournisseurId) {
         String sql = "SELECT i.id as ingredientId, i.nom as ingredientNom, i.unite as ingredientUnite" +
                      ", fi.prix_unitaire AS prixUnitaire " +

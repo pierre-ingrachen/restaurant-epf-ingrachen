@@ -1,7 +1,7 @@
 package fr.epf.restaurant.controller;
 
 import fr.epf.restaurant.dao.CommandeClientDao;
-import fr.epf.restaurant.dto.CreerCommandeClientRequest;
+import fr.epf.restaurant.dto.CommandeClientRequest;
 import fr.epf.restaurant.model.CommandeClient;
 
 import org.springframework.http.HttpStatus;
@@ -33,19 +33,19 @@ public class CommandeClientController {
     }
 
     @GetMapping()
-public List<CreerCommandeClientRequest> getAllCommandes() {
+public List<CommandeClientRequest> getAllCommandes() {
     // Le contrôleur demande la liste complète et enrichie au service
     return commandeClientService.getAllCommandesCompletes();
 }
 
     @GetMapping("/{id}")
-    public CreerCommandeClientRequest getDetailsCommande(@PathVariable Long id) {
+    public CommandeClientRequest getDetailsCommande(@PathVariable Long id) {
         return commandeClientService.getCommandeClientById(id);
     }
 
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
-    public CreerCommandeClientRequest addCommandeClient(@RequestBody CommandeClient commandeClient) {
+    public CommandeClientRequest addCommandeClient(@RequestBody CommandeClient commandeClient) {
         return commandeClientService.creerCommandeComplete(commandeClient);
     }
 

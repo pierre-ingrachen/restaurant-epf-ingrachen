@@ -23,6 +23,13 @@ public class IngredientDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>( Ingredient.class));
     }
 
+    public Ingredient findById(Long id) {
+        String sql = "SELECT * FROM INGREDIENT WHERE ID = ?";
+        Ingredient ingredient = jdbcTemplate.queryForObject(
+            sql, new BeanPropertyRowMapper<>(Ingredient.class), id);
+        return ingredient;
+    }
+
     public List<RecommandationCommande> findPrixByIngredientId(Long ingredientId) {
         String sql = "SELECT f.id as fournisseurId, f.nom as fournisseurNom," +
                      "fi.prix_unitaire AS prixUnitaire " +

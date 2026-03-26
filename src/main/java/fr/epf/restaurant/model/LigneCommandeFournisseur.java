@@ -2,10 +2,13 @@ package fr.epf.restaurant.model;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class LigneCommandeFournisseur {
     private Long id;
     private Long fournisseurId;
     private Long ingredientId;
+    @JsonProperty("quantite")
     private Double quantiteCommandee;
     private BigDecimal prixUnitaire;
 

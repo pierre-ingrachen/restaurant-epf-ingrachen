@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import fr.epf.restaurant.dto.CreerCommandeClientRequest;
+import fr.epf.restaurant.dto.CommandeClientRequest;
 import fr.epf.restaurant.model.Client;
 import fr.epf.restaurant.model.Plat;
 import fr.epf.restaurant.model.CommandeClient;
@@ -28,7 +28,7 @@ public class CommandeClientService {
         this.platDao = platDao;
     }
 
-    public CreerCommandeClientRequest creerCommandeComplete(CommandeClient commandeClient) {
+    public CommandeClientRequest creerCommandeComplete(CommandeClient commandeClient) {
         CommandeClient entity = new CommandeClient();
         entity.setClientId(commandeClient.getClientId());
         entity.setDateCommande(LocalDate.now());
@@ -45,7 +45,7 @@ public class CommandeClientService {
 
         CommandeClient savedEntity = commandeClientDao.create(entity);
 
-        CreerCommandeClientRequest response = new CreerCommandeClientRequest();
+        CommandeClientRequest response = new CommandeClientRequest();
         response.setId(savedEntity.getId());
         response.setDateCommande(savedEntity.getDateCommande());
         response.setStatut(savedEntity.getStatut());
@@ -53,10 +53,10 @@ public class CommandeClientService {
         Client client = clientDao.findById(savedEntity.getClientId());
         response.setClient(client);
 
-        List<CreerCommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
+        List<CommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
         for (LigneCommandeClient ligneSaved : savedEntity.getLignesCommandeClient()) {
-            CreerCommandeClientRequest.LigneCommandeRequest ligneResp =
-             new CreerCommandeClientRequest.LigneCommandeRequest();
+            CommandeClientRequest.LigneCommandeRequest ligneResp =
+             new CommandeClientRequest.LigneCommandeRequest();
             Plat plat = platDao.findById(ligneSaved.getPlatId());
             ligneResp.setPlat(plat);
             ligneResp.setQuantite(ligneSaved.getQuantite());
@@ -66,13 +66,13 @@ public class CommandeClientService {
         return response;
     }
 
-    public List<CreerCommandeClientRequest> getAllCommandesCompletes() {
+    public List<CommandeClientRequest> getAllCommandesCompletes() {
         List<CommandeClient> commandesBrutes = commandeClientDao.findAll();
 
-        List<CreerCommandeClientRequest> reponses = new ArrayList<>();
+        List<CommandeClientRequest> reponses = new ArrayList<>();
 
         for (CommandeClient entity : commandesBrutes) {
-            CreerCommandeClientRequest response = new CreerCommandeClientRequest();
+            CommandeClientRequest response = new CommandeClientRequest();
             response.setId(entity.getId());
             response.setDateCommande(entity.getDateCommande());
             response.setStatut(entity.getStatut());
@@ -80,11 +80,11 @@ public class CommandeClientService {
             Client client = clientDao.findById(entity.getClientId());
             response.setClient(client);
 
-            List<CreerCommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
+            List<CommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
             if (entity.getLignesCommandeClient() != null) {
                 for (LigneCommandeClient ligneSaved : entity.getLignesCommandeClient()) {
-                    CreerCommandeClientRequest.LigneCommandeRequest ligneResp =
-                     new CreerCommandeClientRequest.LigneCommandeRequest();
+                    CommandeClientRequest.LigneCommandeRequest ligneResp =
+                     new CommandeClientRequest.LigneCommandeRequest();
                     Plat plat = platDao.findById(ligneSaved.getPlatId());
                     ligneResp.setPlat(plat);
                     ligneResp.setQuantite(ligneSaved.getQuantite());
@@ -97,9 +97,9 @@ public class CommandeClientService {
         return reponses;
     }
 
-    public CreerCommandeClientRequest getCommandeClientById(Long id) {
+    public CommandeClientRequest getCommandeClientById(Long id) {
         CommandeClient commandeClient = commandeClientDao.findById(id);
-        CreerCommandeClientRequest response = new CreerCommandeClientRequest();
+        CommandeClientRequest response = new CommandeClientRequest();
         response.setId(commandeClient.getId());
         response.setDateCommande(commandeClient.getDateCommande());
         response.setStatut(commandeClient.getStatut());
@@ -107,11 +107,11 @@ public class CommandeClientService {
         Client client = clientDao.findById(commandeClient.getClientId());
         response.setClient(client);
 
-        List<CreerCommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
+        List<CommandeClientRequest.LigneCommandeRequest> lignesResponse = new ArrayList<>();
         if (commandeClient.getLignesCommandeClient() != null) {
             for (LigneCommandeClient ligneSaved : commandeClient.getLignesCommandeClient()) {
-                CreerCommandeClientRequest.LigneCommandeRequest ligneResp =
-                 new CreerCommandeClientRequest.LigneCommandeRequest();
+                CommandeClientRequest.LigneCommandeRequest ligneResp =
+                 new CommandeClientRequest.LigneCommandeRequest();
                 Plat plat = platDao.findById(ligneSaved.getPlatId());
                 ligneResp.setPlat(plat);
                 ligneResp.setQuantite(ligneSaved.getQuantite());

@@ -6,17 +6,17 @@ import java.util.List;
 import fr.epf.restaurant.model.Client;
 import fr.epf.restaurant.model.Plat;
 
-public class CreerCommandeClientRequest {
+public class CommandeClientRequest {
     private Long id;
     private Client client;
     private LocalDate dateCommande;
     private String statut;
     private List<LigneCommandeRequest> lignes;
 
-    public CreerCommandeClientRequest() {
+    public CommandeClientRequest() {
     }
 
-    public CreerCommandeClientRequest(Long id, Client client, LocalDate dateCommande, String statut,
+    public CommandeClientRequest(Long id, Client client, LocalDate dateCommande, String statut,
             List<LigneCommandeRequest> lignes) {
         this.id = id;
         this.client = client;

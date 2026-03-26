@@ -3,11 +3,14 @@ package fr.epf.restaurant.model;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class CommandeFournisseur {
     private Long id;
     private Long fournisseurId;
     private LocalDate dateCommande;
     private String statut;
+    @JsonProperty("lignes")
     private List<LigneCommandeFournisseur> ligneCommandeFournisseurs;
 
     public CommandeFournisseur() {
