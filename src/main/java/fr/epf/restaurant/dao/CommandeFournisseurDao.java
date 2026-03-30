@@ -67,6 +67,16 @@ public class CommandeFournisseurDao {
         jdbcTemplate.update(sql, id);
     }
 
+    public void recevoirCommande(Long id) {
+        String sql = "UPDATE COMMANDE_FOURNISSEUR SET STATUT = 'RECUE' WHERE ID = ?";
+        jdbcTemplate.update(sql,id);
+        CommandeFournisseur commande = findById(id);
+        for (LigneCommandeFournisseur ligne : commande.getLigneCommandeFournisseurs()) {
+            String sqlLignes = "UPDATE INGREDIENT SET STOCK_ACTUEL = STOCK_ACTUEL + ? WHERE ID = ?";
+            jdbcTemplate.update(sqlLignes, ligne.getQuantiteCommandee(), ligne.getIngredientId());
+        }
+    }
+
     @Transactional
     public CommandeFournisseur create(CommandeFournisseur commandeFournisseur) {
         String sql = "INSERT INTO COMMANDE_FOURNISSEUR (fournisseur_id, date_commande, statut) VALUES (?, ?, ?)";

@@ -55,6 +55,13 @@ public class CommandeFournisseurController {
         return commandeFournisseurService.getCommandeFournisseurById(id);
     }
 
+    @PutMapping("/{id}/recevoir")
+    @ResponseStatus(HttpStatus.OK)
+    public CommandeFournisseurRequest recevoirCommandeFournisseur(@PathVariable Long id) {
+        commandeFournisseurDao.recevoirCommande(id);
+        return commandeFournisseurService.getCommandeFournisseurById(id);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
