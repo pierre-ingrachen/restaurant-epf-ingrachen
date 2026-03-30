@@ -7,6 +7,7 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import fr.epf.restaurant.dto.PreparationResultDto;
 import fr.epf.restaurant.model.CommandeClient;
 import fr.epf.restaurant.model.LigneCommandeClient;
 
@@ -60,6 +61,22 @@ public class CommandeClientDao {
         }, commandeClient.getId());
         commandeClient.setLignesCommandeClient(lignes);
         return commandeClient;
+    }
+
+    public PreparationResultDto preparerCommande(Long id) {
+        CommandeClient commande = findById(id);
+        String sql = "UPDATE COMMANDE_CLIENT SET STATUT = 'EN_PREPARATION' WHERE ID = ?";
+        jdbcTemplate.update(sql,id);
+        PreparationResultDto preparation = new PreparationResultDto();
+        preparation.setCommande(commande);
+        return preparation;
+    }
+
+    public CommandeClient servirCommande(Long id) {
+        CommandeClient commande = findById(id);
+        String sql = "UPDATE COMMANDE_CLIENT SET STATUT = 'SERVIE' WHERE ID = ?";
+        jdbcTemplate.update(sql,id);
+        return commande;
     }
 
     @Transactional

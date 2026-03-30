@@ -1,50 +1,63 @@
 package fr.epf.restaurant.dto;
 
+import fr.epf.restaurant.model.Ingredient;
+
 public class AlerteStockDto {
-    private Long ingredientId;
-    private String ingredientNom;
-    private Double stockActuel;
-    private Double quantiteACommander;
+    private Ingredient ingredient;
+    private double stockActuel;
+    private double seuilAlerte;
+    private double quantiteCommandee;
+    private Long commandeFournisseurId;
 
     public AlerteStockDto() {
     }
 
-    public AlerteStockDto(Long ingredientId, String ingredientNom, Double stockActuel, Double quantiteACommander) {
-        this.ingredientId = ingredientId;
-        this.ingredientNom = ingredientNom;
+    public AlerteStockDto(Ingredient ingredient, double stockActuel, double seuilAlerte, double quantiteCommandee,
+            Long commandeFournisseurId) {
+        this.ingredient = ingredient;
         this.stockActuel = stockActuel;
-        this.quantiteACommander = quantiteACommander;
+        this.seuilAlerte = seuilAlerte;
+        this.quantiteCommandee = quantiteCommandee;
+        this.commandeFournisseurId = commandeFournisseurId;
     }
 
-    public Long getIngredientId() {
-        return ingredientId;
+    public Ingredient getIngredient() {
+        return ingredient;
     }
 
-    public void setIngredientId(Long ingredientId) {
-        this.ingredientId = ingredientId;
+    public void setIngredient(Ingredient ingredient) {
+        this.ingredient = ingredient;
     }
 
-    public String getIngredientNom() {
-        return ingredientNom;
-    }
-
-    public void setIngredientNom(String ingredientNom) {
-        this.ingredientNom = ingredientNom;
-    }
-
-    public Double getStockActuel() {
+    public double getStockActuel() {
         return stockActuel;
     }
 
-    public void setStockActuel(Double stockActuel) {
+    public void setStockActuel(double stockActuel) {
         this.stockActuel = stockActuel;
     }
 
-    public Double getQuantiteACommander() {
-        return quantiteACommander;
+    public double getSeuilAlerte() {
+        return seuilAlerte;
     }
 
-    public void setQuantiteACommander(Double quantiteACommander) {
-        this.quantiteACommander = quantiteACommander;
+    public void setSeuilAlerte(double seuilAlerte) {
+        this.seuilAlerte = seuilAlerte;
+    }
+
+    public double getQuantiteCommandee() {
+        return quantiteCommandee;
+    }
+
+    public void setQuantiteCommandee(double quantiteCommandee) {
+        this.quantiteCommandee = quantiteCommandee;
+    }
+
+    public Long getCommandeFournisseurId() {
+        return commandeFournisseurId;
+    }
+
+    public void setCommandeFournisseurId(Long commandeFournisseurId) {
+        this.commandeFournisseurId = commandeFournisseurId;
     }
 }

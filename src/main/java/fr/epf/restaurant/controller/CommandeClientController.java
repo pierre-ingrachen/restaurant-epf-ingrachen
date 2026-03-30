@@ -2,6 +2,7 @@ package fr.epf.restaurant.controller;
 
 import fr.epf.restaurant.dao.CommandeClientDao;
 import fr.epf.restaurant.dto.CommandeClientRequest;
+import fr.epf.restaurant.dto.PreparationResultDto;
 import fr.epf.restaurant.model.CommandeClient;
 
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -52,5 +54,17 @@ public class CommandeClientController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         commandeClientDao.delete(id);
+    }
+
+    @PutMapping("/{id}/preparer")
+    @ResponseStatus(HttpStatus.OK)
+    public PreparationResultDto preparerCommandeClient(@PathVariable Long id) {
+        return commandeClientService.preparerCommande(id);
+    }
+
+    @PutMapping("/{id}/servir")
+    @ResponseStatus(HttpStatus.OK)
+    public CommandeClient servirCommandeClient(@PathVariable Long id) {
+        return commandeClientDao.servirCommande(id);
     }
 }

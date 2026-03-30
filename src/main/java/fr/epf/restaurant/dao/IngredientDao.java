@@ -44,7 +44,7 @@ public class IngredientDao {
         Ingredient ingredient = findById(ingredientId);
         Double quantite;
         if (ingredient.getStockActuel() < ingredient.getSeuilAlerte()) {
-            quantite = (double) 2 * (ingredient.getSeuilAlerte() - ingredient.getStockActuel());
+            quantite = (double) 2 * ingredient.getSeuilAlerte() - ingredient.getStockActuel();
         }
         else {
             quantite = 0.0;
@@ -68,5 +68,11 @@ public class IngredientDao {
             }
         }
         return recommandation;
+    }
+
+    public void decrementer(double quantiteRequise, double quantitePlat, Long id) {
+        double quantiteConsommee = quantitePlat * quantiteRequise;
+        String sql = "UPDATE INGREDIENT SET STOCK_ACTUEL = STOCK_ACTUEL - ? WHERE ID = ?";
+        jdbcTemplate.update(sql,quantiteConsommee,id);
     }
 }
