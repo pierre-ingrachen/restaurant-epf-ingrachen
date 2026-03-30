@@ -74,8 +74,10 @@ public class CommandeClientDao {
 
     public CommandeClient servirCommande(Long id) {
         CommandeClient commande = findById(id);
-        String sql = "UPDATE COMMANDE_CLIENT SET STATUT = 'SERVIE' WHERE ID = ?";
-        jdbcTemplate.update(sql,id);
+        if (commande.getStatut().equals("EN_PREPARATION")) {
+            String sql = "UPDATE COMMANDE_CLIENT SET STATUT = 'SERVIE' WHERE ID = ?";
+            jdbcTemplate.update(sql,id);
+        }
         return commande;
     }
 

@@ -47,7 +47,7 @@ public class IngredientDao {
             quantite = (double) 2 * ingredient.getSeuilAlerte() - ingredient.getStockActuel();
         }
         else {
-            quantite = 0.0;
+            quantite = ingredient.getSeuilAlerte();
         }
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             return new RecommandationCommande(
