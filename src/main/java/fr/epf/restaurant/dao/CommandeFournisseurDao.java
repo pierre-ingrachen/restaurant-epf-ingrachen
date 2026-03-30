@@ -62,6 +62,11 @@ public class CommandeFournisseurDao {
         return commandeFournisseur;
     }
 
+    public void envoyerCommande(Long id) {
+        String sql = "UPDATE COMMANDE_FOURNISSEUR SET STATUT = 'ENVOYEE' WHERE ID = ?";
+        jdbcTemplate.update(sql, id);
+    }
+
     @Transactional
     public CommandeFournisseur create(CommandeFournisseur commandeFournisseur) {
         String sql = "INSERT INTO COMMANDE_FOURNISSEUR (fournisseur_id, date_commande, statut) VALUES (?, ?, ?)";

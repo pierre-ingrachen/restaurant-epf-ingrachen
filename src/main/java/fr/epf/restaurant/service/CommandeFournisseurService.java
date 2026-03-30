@@ -51,8 +51,8 @@ public class CommandeFournisseurService {
                     ligne.setPrixUnitaire(ligneSaved.getPrixUnitaire());
                     lignes.add(ligne);
                 }
-                response.setLignes(lignes);
             }
+            response.setLignes(lignes);
             reponses.add(response);
         }
         return reponses;
@@ -82,6 +82,7 @@ public class CommandeFournisseurService {
         }
         return response;
     }
+
 
     public CommandeFournisseurRequest creerCommandeFournisseur(CommandeFournisseur commandeFournisseur) {
         commandeFournisseur.setDateCommande(LocalDate.now());
