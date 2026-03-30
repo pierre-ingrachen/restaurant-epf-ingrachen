@@ -30,13 +30,25 @@ public class IngredientDao {
         return ingredient;
     }
 
+    public List<Ingredient> findAlertes() {
+        String sql = "SELECT * FROM INGREDIENT WHERE STOCK_ACTUEL < SEUIL_ALERTE";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Ingredient.class));
+    }
+
     public List<RecommandationCommande> findPrixByIngredientId(Long ingredientId) {
         String sql = "SELECT f.id as fournisseurId, f.nom as fournisseurNom," +
                      "fi.prix_unitaire AS prixUnitaire " +
                      "FROM FOURNISSEUR f " +
                      "JOIN FOURNISSEUR_INGREDIENT fi ON f.id = fi.fournisseur_id " +
                      "WHERE fi.ingredient_id = ?";
-        Double quantite = 1.0;
+        Ingredient ingredient = findById(ingredientId);
+        Double quantite;
+        if (ingredient.getStockActuel() < ingredient.getSeuilAlerte()) {
+            quantite = (double) 2 * (ingredient.getSeuilAlerte() - ingredient.getStockActuel());
+        }
+        else {
+            quantite = 0.0;
+        }
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             return new RecommandationCommande(
                 rs.getLong("fournisseurId"),
@@ -45,5 +57,16 @@ public class IngredientDao {
                 quantite
             );
         }, ingredientId);
+    }
+
+    public RecommandationCommande findFournisseurRecommande(Long ingredientId) {
+        List<RecommandationCommande> fournisseurs = findPrixByIngredientId(ingredientId);
+        RecommandationCommande recommandation = fournisseurs.get(0);
+        for (RecommandationCommande fournisseur : fournisseurs) {
+            if (fournisseur.getPrixUnitaire().compareTo(recommandation.getPrixUnitaire()) < 0) {
+                recommandation = fournisseur;
+            }
+        }
+        return recommandation;
     }
 }

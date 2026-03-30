@@ -26,8 +26,18 @@ public class IngredientController {
         return ingredientDao.findAll();
     }
 
+    @GetMapping("/alertes")
+    public List<Ingredient> getAlertes() {
+        return ingredientDao.findAlertes();
+    }
+
     @GetMapping("/{id}/prix")
     public List<RecommandationCommande> getCatalogueById(@PathVariable Long id) {
         return ingredientDao.findPrixByIngredientId(id);
+    }
+
+    @GetMapping("/{id}/recommandation")
+    public RecommandationCommande getRecommandation(@PathVariable Long id) {
+        return ingredientDao.findFournisseurRecommande(id);
     }
 }
