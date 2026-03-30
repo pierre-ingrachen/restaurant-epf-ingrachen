@@ -4,14 +4,14 @@ import java.util.List;
 
 import fr.epf.restaurant.model.CommandeClient;
 
-public class PresentationResultDto {
+public class PreparationResultDto {
     private CommandeClient commande;
     private List<AlerteStockDto> alertes;
 
-    public PresentationResultDto() {
+    public PreparationResultDto() {
     }
 
-    public PresentationResultDto(CommandeClient commande, List<AlerteStockDto> alertes) {
+    public PreparationResultDto(CommandeClient commande, List<AlerteStockDto> alertes) {
         this.commande = commande;
         this.alertes = alertes;
     }
