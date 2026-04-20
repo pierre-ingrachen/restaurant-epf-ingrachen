@@ -77,6 +77,7 @@ public class CommandeClientDao {
         if (commande.getStatut().equals("EN_PREPARATION")) {
             String sql = "UPDATE COMMANDE_CLIENT SET STATUT = 'SERVIE' WHERE ID = ?";
             jdbcTemplate.update(sql,id);
+            commande.setStatut("SERVIE");
         }
         return commande;
     }

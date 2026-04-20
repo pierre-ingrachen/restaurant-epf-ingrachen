@@ -44,7 +44,7 @@ public class IngredientDao {
         Ingredient ingredient = findById(ingredientId);
         Double quantite;
         if (ingredient.getStockActuel() < ingredient.getSeuilAlerte()) {
-            quantite = (double) 2 * ingredient.getSeuilAlerte() - ingredient.getStockActuel();
+            quantite = (double) 2 * (ingredient.getSeuilAlerte() - ingredient.getStockActuel());
         }
         else {
             quantite = ingredient.getSeuilAlerte();
